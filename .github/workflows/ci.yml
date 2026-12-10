@@ -21,3 +21,26 @@ jobs:
           pip install -e .
       - name: Run quality gate
         run: pytest -v
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build -t sentinelscore .
+      - name: Run container + smoke test
+        run: |
+          docker run -d --name api -p 8000:8000 sentinelscore
+          for i in $(seq 1 30); do curl -sf localhost:8000/health && break; sleep 1; done
+          for i in $(seq 1 20); do
+            curl -sf -X POST localhost:8000/v1/score -H "Content-Type: application/json" \
+              -d @tests/fixtures/sample_payload.json > /dev/null
+          done
+          curl -sf -X POST localhost:8000/v1/score -H "Content-Type: application/json" \
+            -d @tests/fixtures/sample_payload.json
+      - name: RAM gate (< 250 MiB) and image size
+        run: |
+          docker images sentinelscore --format "IMAGE SIZE: {{.Size}}"
+          mem=$(docker stats --no-stream --format "{{.MemUsage}}" api | awk '{print $1}')
+          python3 -c "import re,sys; v=sys.argv[1]; n=float(re.findall(r'[\d.]+',v)[0])*(1024 if 'GiB' in v else 1); print(f'RAM after 21 scores: {n:.1f} MiB'); sys.exit(0 if n < 250 else 1)" "$mem"
