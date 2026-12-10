@@ -1,0 +1,10 @@
+# Runtime-only dependencies for the inference API (Docker image).
+fastapi
+uvicorn
+pydantic
+lightgbm
+numpy
+pandas
+psycopg[binary]
+psycopg-pool
+python-dotenv
