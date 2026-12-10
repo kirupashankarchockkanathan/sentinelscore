@@ -5,3 +5,6 @@ scikit-learn
 lightgbm
 mlflow
 python-dotenv
+fastapi
+uvicorn
+httpx
