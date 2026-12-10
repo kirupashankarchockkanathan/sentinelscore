@@ -10,3 +10,4 @@ uvicorn
 httpx
 psycopg[binary]
 psycopg-pool
+pytest
