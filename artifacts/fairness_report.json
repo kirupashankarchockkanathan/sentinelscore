@@ -1,0 +1,98 @@
+{
+  "age": {
+    "parity_ratio": 0.1474,
+    "verdict": "FAIL",
+    "groups": [
+      {
+        "group": "<30",
+        "n": 51437,
+        "fpr": 0.0199,
+        "recall": 0.3474
+      },
+      {
+        "group": "30-49",
+        "n": 119795,
+        "fpr": 0.0528,
+        "recall": 0.5244
+      },
+      {
+        "group": "50+",
+        "n": 33779,
+        "fpr": 0.135,
+        "recall": 0.7199
+      }
+    ]
+  },
+  "income": {
+    "parity_ratio": 0.3488,
+    "verdict": "FAIL",
+    "groups": [
+      {
+        "group": "low",
+        "n": 42405,
+        "fpr": 0.0272,
+        "recall": 0.4401
+      },
+      {
+        "group": "mid",
+        "n": 46841,
+        "fpr": 0.0357,
+        "recall": 0.4668
+      },
+      {
+        "group": "high",
+        "n": 115765,
+        "fpr": 0.0781,
+        "recall": 0.6137
+      }
+    ]
+  },
+  "employment": {
+    "parity_ratio": 0.0336,
+    "verdict": "FAIL",
+    "groups": [
+      {
+        "group": "CA",
+        "n": 158709,
+        "fpr": 0.0643,
+        "recall": 0.5852
+      },
+      {
+        "group": "CB",
+        "n": 22838,
+        "fpr": 0.032,
+        "recall": 0.3796
+      },
+      {
+        "group": "CC",
+        "n": 6511,
+        "fpr": 0.126,
+        "recall": 0.698
+      },
+      {
+        "group": "CD",
+        "n": 4517,
+        "fpr": 0.0133,
+        "recall": 0.3846
+      },
+      {
+        "group": "CE",
+        "n": 4550,
+        "fpr": 0.0049,
+        "recall": 0.1333
+      },
+      {
+        "group": "CF",
+        "n": 7805,
+        "fpr": 0.0042,
+        "recall": 0.0588
+      },
+      {
+        "group": "CG",
+        "n": 81,
+        "fpr": 0.0633,
+        "recall": 0.5
+      }
+    ]
+  }
+}
