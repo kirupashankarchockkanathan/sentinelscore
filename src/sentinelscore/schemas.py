@@ -29,7 +29,7 @@ class Application(BaseModel):
     phone_home_valid: int = Binary
     phone_mobile_valid: int = Binary
     bank_months_count: int
-    has_other_card: int = Binary
+    has_other_cards: int = Binary
     proposed_credit_limit: float
     foreign_request: int = Binary
     source: str = Field(max_length=20)
