@@ -25,7 +25,7 @@ export default function App() {
         Temporal fraud scoring · TreeSHAP explanations · drift &amp; fairness monitoring
       </p>
       <div className="mt-6 inline-block rounded-xl border border-slate-800 p-4">
-        {error && <span className="text-red-400">API unreachable: {error}</span>}
+        {error && <span className="text-amber-300">Health check failed or blocked ({error}). If scoring below works, a browser ad-blocker is likely blocking /health.</span>}
         {!error && !health && (
           <span className="text-amber-300">Waking the API (free-tier cold start can take ~50 s)…</span>
         )}
