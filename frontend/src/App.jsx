@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { API_URL } from "./config";
+import Scorer from "./Scorer";
 
 export default function App() {
   const [health, setHealth] = useState(null);
@@ -29,6 +30,7 @@ export default function App() {
           </span>
         )}
       </div>
+      <Scorer />
     </main>
   );
 }
