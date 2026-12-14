@@ -4,3 +4,4 @@
 - [Failure mode] Outage test: velocity feed down -> FPR 5.8%->21.4% (queue flood); address down -> recall -8.2pts silently with FPR OK. Strict schema fails closed on nulls; alert on review_rate spikes + PSI.
 - [Nice-to-have] velocity_4w PSI>3 most months (time-proxy). Experiment: retrain without it, compare test FPR stability.
 - [Fairness] Age parity 0.15 (50+ FPR 13.5% vs <30 2.0%); income 0.35. Mitigation candidates: reweighting, drop age proxies, review w/ compliance. Add min group size (n>=500).
+- [Fixed] Stale pooled connection after Neon scale-to-zero (SSL closed unexpectedly) dropped 1st audit write; fix: ConnectionPool(check=check_connection).

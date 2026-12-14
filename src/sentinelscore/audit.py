@@ -31,7 +31,8 @@ class AuditLog:
             return
         try:  # tiny pool; Neon's PgBouncer pooler multiplexes server-side
             self.pool = ConnectionPool(dsn, min_size=0, max_size=2, timeout=5,
-                                       kwargs={"prepare_threshold": None}, open=True)
+                                       kwargs={"prepare_threshold": None}, open=True,
+                                       check=ConnectionPool.check_connection)
             with self.pool.connection() as conn:
                 conn.execute(DDL)
         except Exception:
