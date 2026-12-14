@@ -2,8 +2,9 @@ import { useEffect, useState } from "react";
 import { API_URL } from "./config";
 import Scorer from "./Scorer";
 import Monitor from "./Monitor";
+import Outage from "./Outage";
 
-const TABS = [["scorer", "Risk Scorer"], ["monitor", "Drift & Fairness"]];
+const TABS = [["scorer", "Risk Scorer"], ["monitor", "Drift & Fairness"], ["outage", "Outage Stress Test"]];
 
 export default function App() {
   const [health, setHealth] = useState(null);
@@ -42,6 +43,7 @@ export default function App() {
       </nav>
       {tab === "scorer" && <Scorer />}
       {tab === "monitor" && <Monitor />}
+      {tab === "outage" && <Outage />}
     </main>
   );
 }
