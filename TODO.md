@@ -6,3 +6,4 @@
 - [Fairness] Age parity 0.15 (50+ FPR 13.5% vs <30 2.0%); income 0.35. Mitigation candidates: reweighting, drop age proxies, review w/ compliance. Add min group size (n>=500).
 - [Fixed] Stale pooled connection after Neon scale-to-zero (SSL closed unexpectedly) dropped 1st audit write; fix: ConnectionPool(check=check_connection).
 - [Nice-to-have] Render auto-deploy 'after CI' did not trigger for 708bd21; check Settings > Auto-Deploy.
+- [README note] Some ad-blockers block *.onrender.com calls (ERR_BLOCKED_BY_CLIENT); test in Incognito or allow the site.
