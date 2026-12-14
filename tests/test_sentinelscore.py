@@ -82,3 +82,9 @@ def test_latency_smoke(client, sample):
         client.post("/v1/score", json=p)
         times.append((time.perf_counter() - t) * 1000)
     assert sorted(times)[int(0.95 * len(times)) - 1] < 200  # generous p95 budget for CI runners
+
+
+def test_reports_served_and_allow_listed(client):
+    for name in ["drift", "fairness", "outage"]:
+        assert client.get(f"/v1/reports/{name}").status_code == 200
+    assert client.get("/v1/reports/model").status_code == 404  # no arbitrary file access
